@@ -1,6 +1,6 @@
 import React from "react";
 import { notFound } from "next/navigation";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 import { ThemeRegistry } from "@/components/theme/ThemeRegistry";
 import { Navbar } from "@/components/layout/Navbar";
@@ -8,12 +8,16 @@ import { Footer } from "@/components/layout/Footer";
 import "@/app/globals.css";
 
 export const metadata = {
-  title: "Amirhossein Omidi | Senior Backend Engineer & Distributed Systems Architect",
+  title: "Amirhossein Omidi | Senior Backend Engineer & Systems Architect",
   description:
-    "Interactive 3D Portfolio & CMS of Amirhossein Omidi (امیرحسین امیدی). Specializing in high-throughput Python backends (FastAPI, Django), distributed microservices, and AI/MCP integrations.",
+    "Portfolio of Amirhossein Omidi (امیرحسین امیدی) — Senior Backend Engineer & Systems Architect specializing in Python (Django, FastAPI), Rust, Distributed Systems, Multi-Tenant ERPs, and Agentic AI / MCP.",
 };
 
 const locales = ["en", "fa"];
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 export default async function LocaleLayout({
   children,
@@ -23,6 +27,7 @@ export default async function LocaleLayout({
   params: { locale: string };
 }) {
   if (!locales.includes(locale)) notFound();
+  setRequestLocale(locale);
 
   const messages = await getMessages({ locale });
   const isRtl = locale === "fa";

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
 import { ArrowRight, ArrowLeft, Clock } from "lucide-react";
 import { getArticles } from "@/lib/data";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -16,6 +17,7 @@ export default async function BlogPage({
 }: {
   params: { locale: string };
 }) {
+  setRequestLocale(locale);
   const articles = await getArticles();
   const isFa = locale === "fa";
   const ArrowIcon = isFa ? ArrowLeft : ArrowRight;

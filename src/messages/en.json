@@ -8,8 +8,8 @@
     "admin": "CMS Admin"
   },
   "hero": {
-    "role": "Senior Backend Engineer & Distributed Systems Architect",
-    "tagline": "Architecting resilient, high-throughput backend infrastructure, event-driven pipelines, enterprise ERP engines, and autonomous AI (MCP) integrations.",
+    "role": "Senior Backend Engineer & Systems Architect (Python · Rust · AI Systems)",
+    "tagline": "Designing financial, logistics, e-commerce, BPMS, and multi-tenant ERP platforms with Python, Rust, and Agentic AI / MCP workflows.",
     "ctaProjects": "Explore Systems",
     "ctaContact": "Contact Amirhossein",
     "statsExp": "Years Engineering",

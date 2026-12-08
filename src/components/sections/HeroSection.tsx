@@ -52,8 +52,8 @@ export function HeroSection({ locale, profile, t }: HeroSectionProps) {
   const fullName = isFa ? (profile?.fullNameFa || "امیرحسین امیدی") : (profile?.fullNameEn || "Amirhossein Omidi");
   const roleTitle = isFa ? (profile?.titleFa || t.role) : (profile?.titleEn || t.role);
   const bio = isFa ? (profile?.bioFa || t.tagline) : (profile?.bioEn || t.tagline);
-  const avatarUrl = profile?.avatarUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800";
-  const years = profile?.yearsExperience || 8;
+  const avatarUrl = profile?.avatarUrl || "https://github.com/DrAmir0240.png";
+  const years = profile?.yearsExperience || 6.5;
 
   const [activeTab, setActiveTab] = useState<TabType>("python");
   const [copied, setCopied] = useState(false);
@@ -199,7 +199,7 @@ export function HeroSection({ locale, profile, t }: HeroSectionProps) {
                 <ArrowIcon className="w-4 h-4" />
               </Link>
               <a
-                href={`mailto:${profile?.email || "contact@amirhossein.dev"}`}
+                href={`mailto:${profile?.email || "amirhosseinomidi1383@gmail.com"}`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] hover:border-white/30 text-slate-200 hover:text-white text-sm font-medium transition-colors"
               >
                 <span>{t.ctaContact}</span>

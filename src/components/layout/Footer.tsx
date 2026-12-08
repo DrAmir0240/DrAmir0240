@@ -1,5 +1,5 @@
 import React from "react";
-import { Send, Terminal } from "lucide-react";
+import { Mail, Phone, Terminal } from "lucide-react";
 
 export function Footer({ locale }: { locale: string }) {
   const currentYear = new Date().getFullYear();
@@ -16,13 +16,13 @@ export function Footer({ locale }: { locale: string }) {
             © {currentYear} Amirhossein Omidi.{" "}
             {isFa
               ? "کلیه حقوق برای امیرحسین امیدی محفوظ است."
-              : "Crafted with Next.js 14, Systems Architecture & Liquid Glass."}
+              : "Senior Backend Engineer & Systems Architect."}
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 flex-wrap justify-center">
           <a
-            href="https://github.com"
+            href="https://github.com/DrAmir0240"
             target="_blank"
             rel="noopener noreferrer"
             className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:border-white/30 hover:bg-white/[0.08] transition-all font-mono text-xs"
@@ -31,22 +31,21 @@ export function Footer({ locale }: { locale: string }) {
             GitHub
           </a>
           <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:border-white/30 hover:bg-white/[0.08] transition-all font-mono text-xs"
-            title="LinkedIn"
+            href="mailto:amirhosseinomidi1383@gmail.com"
+            className="inline-flex items-center gap-1.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:border-white/30 hover:bg-white/[0.08] transition-all font-mono text-xs"
+            title="Email"
           >
-            LinkedIn
+            <Mail className="w-3.5 h-3.5 text-white" />
+            <span>Email</span>
           </a>
           <a
-            href="https://t.me"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:border-white/30 hover:bg-white/[0.08] transition-all"
-            title="Telegram"
+            href="tel:+989012437401"
+            className="inline-flex items-center gap-1.5 p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:border-white/30 hover:bg-white/[0.08] transition-all font-mono text-xs"
+            title="Phone"
+            dir="ltr"
           >
-            <Send className="w-4 h-4 text-white" />
+            <Phone className="w-3.5 h-3.5 text-white" />
+            <span>09012437401</span>
           </a>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { SkillMatrix } from "@/components/sections/SkillMatrix";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
@@ -18,6 +18,7 @@ export default async function HomePage({
 }: {
   params: { locale: string };
 }) {
+  setRequestLocale(locale);
   const t = await getTranslations({ locale });
 
   // Load master data with dynamic profile

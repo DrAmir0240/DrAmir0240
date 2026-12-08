@@ -2,16 +2,26 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, Cpu, ExternalLink, Image as ImageIcon } from "lucide-react";
-import { getProjectBySlug } from "@/lib/data";
+import { getProjectBySlug, getProjects } from "@/lib/data";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { TechBadge } from "@/components/ui/TechBadge";
+
+export async function generateStaticParams() {
+  const projects = await getProjects();
+  const locales = ["en", "fa"];
+  return locales.flatMap((locale) =>
+    projects.map((p) => ({ locale, slug: p.slug }))
+  );
+}
 
 export default async function ProjectDetailPage({
   params: { locale, slug },
 }: {
   params: { locale: string; slug: string };
 }) {
+  setRequestLocale(locale);
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 

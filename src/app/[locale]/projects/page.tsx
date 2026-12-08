@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
 import { ArrowRight, ArrowLeft, Cpu } from "lucide-react";
 import { getProjects } from "@/lib/data";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -16,6 +17,7 @@ export default async function ProjectsPage({
 }: {
   params: { locale: string };
 }) {
+  setRequestLocale(locale);
   const projects = await getProjects();
   const isFa = locale === "fa";
   const ArrowIcon = isFa ? ArrowLeft : ArrowRight;

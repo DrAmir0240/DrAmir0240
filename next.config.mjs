@@ -4,9 +4,11 @@ const withNextIntl = createNextIntlPlugin("./src/i18n.ts");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
+  output: "export",
+  trailingSlash: true,
   reactStrictMode: true,
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -15,7 +17,6 @@ const nextConfig = {
     ],
   },
   experimental: {
-    // optimizePackageImports for MUI and Lucide
     optimizePackageImports: ["@mui/material", "@mui/icons-material", "lucide-react", "three"],
   },
 };

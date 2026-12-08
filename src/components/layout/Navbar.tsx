@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Terminal, Menu, X, ShieldCheck } from "lucide-react";
+import { Terminal, Menu, X } from "lucide-react";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -91,17 +91,10 @@ export function Navbar({ locale, labels }: NavbarProps) {
           })}
         </nav>
 
-        {/* Actions (Locale, Theme, Admin link) */}
+        {/* Actions (Locale, Theme) */}
         <div className="hidden sm:flex items-center gap-2.5">
           <LocaleSwitcher currentLocale={locale} />
           <ThemeToggle />
-          <Link
-            href={`/${locale}/admin/login`}
-            className="flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors p-2 rounded-xl hover:bg-white/[0.08] border border-transparent hover:border-white/20"
-            title={labels.admin}
-          >
-            <ShieldCheck className="w-4 h-4" />
-          </Link>
         </div>
 
         {/* Mobile menu trigger */}
@@ -131,14 +124,6 @@ export function Navbar({ locale, labels }: NavbarProps) {
           ))}
           <div className="pt-2 border-t border-white/10 flex items-center justify-between">
             <LocaleSwitcher currentLocale={locale} />
-            <Link
-              href={`/${locale}/admin/login`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-xs text-slate-300 hover:text-white flex items-center gap-1 px-3 py-2 rounded-lg bg-white/10 border border-white/15"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              {labels.admin}
-            </Link>
           </div>
         </div>
       )}

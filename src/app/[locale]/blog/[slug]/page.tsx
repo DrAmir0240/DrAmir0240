@@ -1,16 +1,26 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, Clock, Calendar } from "lucide-react";
-import { getArticleBySlug } from "@/lib/data";
+import { getArticleBySlug, getArticles } from "@/lib/data";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { TechBadge } from "@/components/ui/TechBadge";
+
+export async function generateStaticParams() {
+  const articles = await getArticles();
+  const locales = ["en", "fa"];
+  return locales.flatMap((locale) =>
+    articles.map((a) => ({ locale, slug: a.slug }))
+  );
+}
 
 export default async function ArticleDetailPage({
   params: { locale, slug },
 }: {
   params: { locale: string; slug: string };
 }) {
+  setRequestLocale(locale);
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
 
