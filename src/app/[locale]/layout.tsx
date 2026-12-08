@@ -8,9 +8,13 @@ import { Footer } from "@/components/layout/Footer";
 import "@/app/globals.css";
 
 export const metadata = {
+  metadataBase: new URL("https://amiromidi.ir"),
   title: "Amirhossein Omidi | Senior Backend Engineer & Systems Architect",
   description:
     "Portfolio of Amirhossein Omidi (امیرحسین امیدی) — Senior Backend Engineer & Systems Architect specializing in Python (Django, FastAPI), Rust, Distributed Systems, Multi-Tenant ERPs, and Agentic AI / MCP.",
+  openGraph: {
+    images: ["/images/avatar.jpg"],
+  },
 };
 
 const locales = ["en", "fa"];

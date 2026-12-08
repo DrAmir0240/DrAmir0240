@@ -52,7 +52,7 @@ export function HeroSection({ locale, profile, t }: HeroSectionProps) {
   const fullName = isFa ? (profile?.fullNameFa || "امیرحسین امیدی") : (profile?.fullNameEn || "Amirhossein Omidi");
   const roleTitle = isFa ? (profile?.titleFa || t.role) : (profile?.titleEn || t.role);
   const bio = isFa ? (profile?.bioFa || t.tagline) : (profile?.bioEn || t.tagline);
-  const avatarUrl = profile?.avatarUrl || "https://github.com/DrAmir0240.png";
+  const avatarUrl = profile?.avatarUrl || "/images/avatar.jpg";
   const years = profile?.yearsExperience || 6.5;
 
   const [activeTab, setActiveTab] = useState<TabType>("python");
@@ -149,7 +149,7 @@ export function HeroSection({ locale, profile, t }: HeroSectionProps) {
                   src={avatarUrl}
                   alt={fullName}
                   fill
-                  className="object-cover"
+                  className="object-cover object-right"
                   unoptimized
                 />
               </div>

@@ -1,5 +1,5 @@
 export const initialProfile = {
-  avatarUrl: "https://github.com/DrAmir0240.png",
+  avatarUrl: "/images/avatar.jpg",
   fullNameEn: "Amirhossein Omidi",
   fullNameFa: "امیرحسین امیدی",
   titleEn: "Senior Backend Engineer & Systems Architect (Python · Rust · AI Systems)",
